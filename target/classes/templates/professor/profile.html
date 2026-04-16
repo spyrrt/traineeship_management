@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="/css/Profiles/ProfessorProfile.css">
+    <title>Create/Edit Company Profile</title>
+</head>
+<body>
+
+<header class="app-header">
+    <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+    <h1 class="app-title">TraineeshipHub</h1>
+</header>
+
+<div class="container">
+    <h3 th:if="${isViewMode}" class="profile-title">View Profile</h3>
+    <h3 th:if="${!isViewMode}" class="profile-title">Create/Edit Profile</h3>
+    <p id="formErrorMessage" class="form-error-message">Please fill out all the required fields.</p>
+    <p id="interestError" class="form-error-message" style="display: none;">Please select at least one interest.</p>
+
+    <form th:action="@{/professor/saveProfile}" th:object="${professor}" method="post" class="profile-form">
+        
+        <div class="form-group">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" th:field="*{fullName}" placeholder="Enter your full name" th:disabled="${isViewMode}" class="form-input" />
+        </div> 
+        
+        <div th:if="${isViewMode}" class="form-group">
+            <label for="interests" class="form-label">Selected Interests:</label>
+            <ul class="selected-list">
+                <th:block th:each="interest : ${professor.professorInterests}">
+                    <li th:text="${interest.name}" class="selected-item"></li>
+                </th:block>
+            </ul>
+        </div>
+        
+        <div th:if="${!isViewMode}" class="form-group interests-group">
+            <label for="interests" class="form-label">Select Interests:</label>
+            <div class="checkbox-columns">
+                <div class="checkbox-column">
+                    <th:block th:each="interest,iter : ${allInterests}" th:if="${iter.index < 9}">
+                        <div class="checkbox-item">
+                            <input type="checkbox" 
+                                th:value="${interest.id}" 
+                                th:field="*{professorInterests}" 
+                                th:checked="${selectedInterestIds != null && selectedInterestIds.contains(interest.id)}" 
+                                class="form-checkbox"/>
+                            <label th:text="${interest.name}" class="checkbox-label"></label>
+                        </div>
+                    </th:block>
+                </div>
+                <div class="checkbox-column">
+                    <th:block th:each="interest,iter : ${allInterests}" 
+                              th:if="${iter.index >= 9 and iter.index < 18}">
+                        <div class="checkbox-item">
+                            <input type="checkbox" 
+                                th:value="${interest.id}" 
+                                th:field="*{professorInterests}" 
+                                th:checked="${selectedInterestIds != null && selectedInterestIds.contains(interest.id)}" 
+                                class="form-checkbox"/>
+                            <label th:text="${interest.name}" class="checkbox-label"></label>
+                        </div>
+                    </th:block>
+                </div>
+                <div class="checkbox-column">
+                    <th:block th:each="interest,iter : ${allInterests}" 
+                              th:if="${iter.index >= 18}">
+                        <div class="checkbox-item">
+                            <input type="checkbox" 
+                                   th:value="${interest.id}" 
+                                   th:field="*{professorInterests}" 
+                                   th:checked="${selectedInterestIds != null && selectedInterestIds.contains(interest.id)}" 
+                                   class="form-checkbox"/>
+                            <label th:text="${interest.name}" class="checkbox-label"></label>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+        
+        <div th:if="${!isViewMode}" class="button-container">
+            <button type="submit" class="btn-submit">Save Profile</button>
+        </div>
+    </form>
+
+    <div class="button-container">
+        <a href="/" class="btn btn-primary">Home Page</a>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector(".profile-form");
+        const fullNameInput = form.querySelector('input[name="fullName"]');
+        const checkboxes = form.querySelectorAll('input[type="checkbox"][name="professorInterests"]');
+        
+        const nameError = document.getElementById("formErrorMessage");
+        const interestError = document.getElementById("interestError");
+
+        form.addEventListener("submit", function (e) {
+            let hasError = false;
+
+            
+            nameError.style.display = "none";
+            interestError.style.display = "none";
+            fullNameInput.classList.remove("input-error");
+
+            
+            if (!fullNameInput.value.trim()) {
+                fullNameInput.classList.add("input-error");
+                nameError.style.display = "block";
+                hasError = true;
+            }
+
+            
+            const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+            if (!anyChecked) {
+                interestError.style.display = "block";
+                hasError = true;
+            }
+
+            
+            if (hasError) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

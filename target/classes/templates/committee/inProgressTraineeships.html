@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>In-Progress Traineeships</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/Committee/InProgressTraineeships.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+        <h1 class="app-title">TraineeshipHub</h1>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">In-Progress Traineeships</h2>
+
+        <div th:if="${positions.empty}">
+            <p>No traineeships are currently in progress.</p>
+        </div>
+
+        <div th:unless="${positions.empty}">
+            <div th:each="position : ${positions}" class="position-card">
+                <hr>
+                <p><strong>Position Title:</strong> <span th:text="${position.title}">Position Title</span></p>
+                <p><strong>Company:</strong> <span th:text="${position.companyUsername}">Company</span></p>
+                <p><strong>Location:</strong> <span th:text="${position.location}">Location</span></p>
+                <p><strong>Trainee:</strong> <span th:text="${position.traineeUsername}">Trainee</span></p>
+                <p><strong>Supervisor:</strong> <span th:text="${position.supervisorUsername}">Supervisor</span></p>
+                <p><strong>Date:</strong> 
+                    <span th:text="${#temporals.format(position.startDate, 'dd/MM/yyyy')}">Start</span>
+                    -
+                    <span th:text="${#temporals.format(position.endDate, 'dd/MM/yyyy')}">End</span>
+                </p>
+				
+				<form th:action="@{/committee/viewEvaluation}" method="get" style="text-align: left;">
+				    <input type="hidden" name="positionId" th:value="${position.positionId}" />
+				    <button type="submit" class="btn-view">View Evaluation</button>
+				</form>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="button-container">
+            <a th:href="@{/}" class="btn-primary">Home Page</a>
+        </div>
+    </div>
+
+</body>
+</html>

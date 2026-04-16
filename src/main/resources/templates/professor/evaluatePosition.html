@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Evaluate Position</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/css/Professor/EvaluatePosition.css" />
+</head>
+<body>
+
+<header class="app-header">
+    <h1 class="app-title">TraineeshipHub</h1>
+</header>
+
+<div class="container">
+    <h2 class="page-title">Evaluate Position</h2>
+
+    
+    <div th:if="${error != null}">
+        <div class="error-message" style="display: block;">
+            <p th:text="${error}"></p>
+        </div>
+        <hr>
+        <div class="button-container">
+            <a th:href="@{/professor/viewSupervisedPositions}" class="btn-primary">Cancel</a>
+        </div>
+    </div>
+
+    
+    <div th:if="${error == null}">
+        <form th:action="@{/professor/submitEvaluation}" method="post" novalidate id="evaluationForm">
+            <input type="hidden" name="positionId" th:value="${positionId}" />
+            <hr>
+            <p class="rating-info">Rating scale: <strong>1 = Bad</strong>, <strong>5 = Perfect</strong></p>
+            <hr>
+
+            <h3>Trainee Evaluation</h3>
+
+            <!-- Motivation -->
+            <div class="form-group">
+                <label id="motivationLabel"><strong>Motivation:</strong></label>
+                <div class="rating-group">
+                    <label class="rating-item"><input type="radio" name="motivation" value="1" required /><span class="rating-number">1</span></label>
+                    <label class="rating-item"><input type="radio" name="motivation" value="2" /><span class="rating-number">2</span></label>
+                    <label class="rating-item"><input type="radio" name="motivation" value="3" /><span class="rating-number">3</span></label>
+                    <label class="rating-item"><input type="radio" name="motivation" value="4" /><span class="rating-number">4</span></label>
+                    <label class="rating-item"><input type="radio" name="motivation" value="5" /><span class="rating-number">5</span></label>
+                </div>
+            </div>
+            <hr>
+            <!-- Effectiveness -->
+            <div class="form-group">
+                <label id="effectivenessLabel"><strong>Effectiveness:</strong></label>
+                <div class="rating-group">
+                    <label class="rating-item"><input type="radio" name="effectiveness" value="1" required /><span class="rating-number">1</span></label>
+                    <label class="rating-item"><input type="radio" name="effectiveness" value="2" /><span class="rating-number">2</span></label>
+                    <label class="rating-item"><input type="radio" name="effectiveness" value="3" /><span class="rating-number">3</span></label>
+                    <label class="rating-item"><input type="radio" name="effectiveness" value="4" /><span class="rating-number">4</span></label>
+                    <label class="rating-item"><input type="radio" name="effectiveness" value="5" /><span class="rating-number">5</span></label>
+                </div>
+            </div>
+            <hr>
+            <!-- Efficiency -->
+            <div class="form-group">
+                <label id="efficiencyLabel"><strong>Efficiency:</strong></label>
+                <div class="rating-group">
+                    <label class="rating-item"><input type="radio" name="efficiency" value="1" required /><span class="rating-number">1</span></label>
+                    <label class="rating-item"><input type="radio" name="efficiency" value="2" /><span class="rating-number">2</span></label>
+                    <label class="rating-item"><input type="radio" name="efficiency" value="3" /><span class="rating-number">3</span></label>
+                    <label class="rating-item"><input type="radio" name="efficiency" value="4" /><span class="rating-number">4</span></label>
+                    <label class="rating-item"><input type="radio" name="efficiency" value="5" /><span class="rating-number">5</span></label>
+                </div>
+            </div>
+
+            <hr>
+            <hr>
+
+            <h3>Company Evaluation</h3>
+
+            <!-- Facilities -->
+            <div class="form-group">
+                <label id="companyFacilitiesLabel"><strong>Facilities:</strong></label>
+                <div class="rating-group">
+                    <label class="rating-item"><input type="radio" name="companyFacilities" value="1" required /><span class="rating-number">1</span></label>
+                    <label class="rating-item"><input type="radio" name="companyFacilities" value="2" /><span class="rating-number">2</span></label>
+                    <label class="rating-item"><input type="radio" name="companyFacilities" value="3" /><span class="rating-number">3</span></label>
+                    <label class="rating-item"><input type="radio" name="companyFacilities" value="4" /><span class="rating-number">4</span></label>
+                    <label class="rating-item"><input type="radio" name="companyFacilities" value="5" /><span class="rating-number">5</span></label>
+                </div>
+            </div>
+            <hr>
+            <!-- Guidance -->
+            <div class="form-group">
+                <label id="companyGuidanceLabel"><strong>Guidance:</strong></label>
+                <div class="rating-group">
+                    <label class="rating-item"><input type="radio" name="companyGuidance" value="1" required /><span class="rating-number">1</span></label>
+                    <label class="rating-item"><input type="radio" name="companyGuidance" value="2" /><span class="rating-number">2</span></label>
+                    <label class="rating-item"><input type="radio" name="companyGuidance" value="3" /><span class="rating-number">3</span></label>
+                    <label class="rating-item"><input type="radio" name="companyGuidance" value="4" /><span class="rating-number">4</span></label>
+                    <label class="rating-item"><input type="radio" name="companyGuidance" value="5" /><span class="rating-number">5</span></label>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="button-container">
+                <a th:href="@{/professor/viewSupervisedPositions}" class="btn-primary">Cancel</a>
+                <button type="submit" class="btn-submit">Submit Evaluation</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('evaluationForm').addEventListener('submit', function(event) {
+        let isValid = true;
+
+        
+        ['motivation', 'effectiveness', 'efficiency', 'companyFacilities', 'companyGuidance'].forEach(field => {
+            const label = document.getElementById(field + 'Label');
+            if (label) {
+                label.innerHTML = `<strong>${label.textContent.replace(' *', '').trim()}:</strong>`;
+                label.style.color = '';
+            }
+        });
+
+        
+        const fields = [
+            { name: "motivation", label: "Motivation" },
+            { name: "effectiveness", label: "Effectiveness" },
+            { name: "efficiency", label: "Efficiency" },
+            { name: "companyFacilities", label: "Facilities" },
+            { name: "companyGuidance", label: "Guidance" }
+        ];
+
+        fields.forEach(field => {
+            const checked = document.querySelector(`input[name="${field.name}"]:checked`);
+            if (!checked) {
+                isValid = false;
+                const label = document.getElementById(field.name + 'Label');
+                if (label) {
+                    label.innerHTML = `<strong>${field.label} *</strong>`;
+                    label.style.color = 'red';
+                }
+            }
+        });
+
+        if (!isValid) {
+            event.preventDefault();
+            let errorDiv = document.querySelector(".error-message");
+            if (!errorDiv) {
+                errorDiv = document.createElement('div');
+                errorDiv.className = "error-message";
+                errorDiv.style.display = 'block';
+                document.querySelector('.container').insertBefore(errorDiv, document.querySelector('form'));
+            }
+            errorDiv.innerHTML = '<p>Please fill out all the required fields.</p>';
+            errorDiv.style.display = 'block';
+        }
+    });
+</script>
+
+</body>
+</html>

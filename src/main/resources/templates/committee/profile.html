@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="/css/Profiles/CommitteeProfile.css">
+    <title>Create/Edit Committee Profile</title>
+</head>
+<body>
+
+<header class="app-header">
+    <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+    <h1 class="app-title">TraineeshipHub</h1>
+</header> 
+    
+<div class="container">
+    <h3 th:if="${isViewMode}" class="profile-title">View Profile</h3>
+    <h3 th:if="${!isViewMode}" class="profile-title">Create/Edit Profile</h3>
+    <p id="formErrorMessage" class="form-error-message" style="display: none;">Please fill out all the required fields.</p>
+    
+    <form th:action="@{/committee/saveProfile}" th:object="${committee}" method="post" class="profile-form">
+        <div class="form-group">
+            <label for="fullName" class="form-label">Committee Name</label>
+            <input type="text" th:field="*{fullName}" placeholder="Enter committee name" th:disabled="${isViewMode}" class="form-input" />
+        </div> 
+
+        <div th:if="${!isViewMode}" class="submit-container">
+            <button type="submit" class="btn-submit">Save Profile</button>
+        </div>
+   
+        <div class="button-container">
+            <a href="/" class="btn btn-primary">Home Page</a>
+        </div>
+    </form>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector(".profile-form");
+        const fullNameInput = form.querySelector('input[name="fullName"]');
+                
+        const nameError = document.getElementById("formErrorMessage");
+
+        form.addEventListener("submit", function (e) {
+            let hasError = false;
+
+            
+            nameError.style.display = "none";
+            fullNameInput.classList.remove("input-error");
+
+            
+            if (!fullNameInput.value.trim()) {
+                fullNameInput.classList.add("input-error");
+                nameError.style.display = "block";
+                hasError = true;
+            }
+
+            
+            if (hasError) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

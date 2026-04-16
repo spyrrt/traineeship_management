@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Supervised Positions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/Professor/SupervisedPositions.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+        <h1 class="app-title">TraineeshipHub</h1>
+    </header>
+
+
+    <div class="container">
+        <h2 class="page-title">Your Supervised Positions</h2>
+
+        <div th:if="${supervisedPositions.empty}">
+            <p>You are not supervising any positions at the moment.</p>
+        </div>
+
+        <div th:unless="${supervisedPositions.empty}">
+            <div th:each="position : ${supervisedPositions}" class="position-card">
+                <hr>
+                <p><strong>Position Title:</strong> <span th:text="${position.title}">Position Title</span></p>
+                <p><strong>Company:</strong> <span th:text="${position.companyUsername}">Company</span></p>
+                <p><strong>Trainee:</strong> <span th:text="${position.traineeUsername}">Trainee</span></p>
+                <p><strong>Location:</strong> <span th:text="${position.location}">Location</span></p>
+                <p><strong>Date:</strong> 
+                    <span th:text="${#temporals.format(position.startDate, 'dd/MM/yyyy')}">Start</span>
+                    -
+                    <span th:text="${#temporals.format(position.endDate, 'dd/MM/yyyy')}">End</span>
+                </p>
+                <div style="text-align: left;">
+                    <a th:href="@{'/professor/evaluatePosition'(positionId=${position.positionId} ,  companyUsername=${#authentication.principal.username})}" class="btn-evaluate">
+                        Evaluate Position
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="button-container">
+            <a th:href="@{/}" class="btn-primary">Home Page</a>
+        </div>
+    </div>
+
+</body>
+</html>

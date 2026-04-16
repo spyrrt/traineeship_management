@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Register</title>
+    <link rel="stylesheet" href="/css/Register.css">
+</head>
+
+<body>
+
+<header class="app-header">
+  <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+  <h1 class="app-title">TraineeshipHub</h1>
+</header>
+
+<div class="container">
+
+  <form th:action="@{/auth/save}" th:object="${user}" method="post">
+    <h3>Registration</h3>
+
+    <input type="text" th:field="*{username}" class="form-input" placeholder="Username" />
+    <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="error-message">Username Error</div>
+
+    <input type="password" th:field="*{password}" class="form-input" placeholder="Password" />
+    <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-message">Password Error</div>
+
+    <select th:field="*{role}" class="form-select" required>
+        <option value="STUDENT">Student</option>
+        <option value="PROFESSOR">Professor</option>
+        <option value="COMPANY">Company</option>
+		<option value="COMMITTEE" th:if="${committeeExists != null and !committeeExists}" >Committee</option>
+		<option value="COMMITTEE" th:if="${committeeExists != null and committeeExists}" disabled>Committee (Reserved)</option>
+    </select>
+
+    <button type="submit" class="btn-submit">Register</button> 
+
+    <a th:href="@{/auth/login}" class="btn-link">Login</a>
+
+    <div th:if="${failure}" class="alert alert-danger">
+        <p th:text="${failure}"></p>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success">
+        <p th:text="${success}"></p>
+    </div>
+    
+  </form>
+</div>
+
+</body>
+</html>

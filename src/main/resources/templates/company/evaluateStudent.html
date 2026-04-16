@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Evaluate Student</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/Company/EvaluateStudent.css" />
+</head>
+<body>
+
+<header class="app-header">
+    <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+    <h1 class="app-title">TraineeshipHub</h1>
+</header>
+
+<div class="container">
+    <h2 class="page-title">Student Evaluation Form</h2>
+
+    
+    <div th:if="${error != null}">
+        <div class="error-message" style="display: block;">
+            <p th:text="${error}"></p>
+        </div>
+        <hr>
+        <div class="button-container">
+            <a th:href="@{/position/listAssigned}" class="btn-primary">Cancel</a>
+        </div>
+    </div>
+
+    
+    <div th:if="${error == null}">
+        <form th:action="@{/company/submitStudentEvaluation}" method="post" novalidate id="evaluationForm">
+            <input type="hidden" name="positionId" th:value="${positionId}" />
+            <hr>
+            <p class="rating-info">Rating scale: <strong>1 = Bad</strong>, <strong>5 = Perfect</strong></p>
+            <hr>
+
+            <!-- Motivation -->
+            <div class="form-group">
+                <label id="motivationLabel"><strong>Motivation:</strong></label>
+                <div class="rating-group">
+                    <label class="rating-item">
+                        <input type="radio" name="motivation" value="1" required>
+                        <span class="rating-number">1</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="motivation" value="2">
+                        <span class="rating-number">2</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="motivation" value="3">
+                        <span class="rating-number">3</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="motivation" value="4">
+                        <span class="rating-number">4</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="motivation" value="5">
+                        <span class="rating-number">5</span>
+                    </label>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Effectiveness -->
+            <div class="form-group">
+                <label id="effectivenessLabel"><strong>Effectiveness:</strong></label>
+                <div class="rating-group">
+                    <label class="rating-item">
+                        <input type="radio" name="effectiveness" value="1" required>
+                        <span class="rating-number">1</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="effectiveness" value="2">
+                        <span class="rating-number">2</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="effectiveness" value="3">
+                        <span class="rating-number">3</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="effectiveness" value="4">
+                        <span class="rating-number">4</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="effectiveness" value="5">
+                        <span class="rating-number">5</span>
+                    </label>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Efficiency -->
+            <div class="form-group">
+                <label id="efficiencyLabel"><strong>Efficiency:</strong></label>
+                <div class="rating-group">
+                    <label class="rating-item">
+                        <input type="radio" name="efficiency" value="1" required>
+                        <span class="rating-number">1</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="efficiency" value="2">
+                        <span class="rating-number">2</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="efficiency" value="3">
+                        <span class="rating-number">3</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="efficiency" value="4">
+                        <span class="rating-number">4</span>
+                    </label>
+                    <label class="rating-item">
+                        <input type="radio" name="efficiency" value="5">
+                        <span class="rating-number">5</span>
+                    </label>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="button-container">
+                <a th:href="@{/position/listAssigned}" class="btn-primary">Cancel</a>
+                <button type="submit" class="btn-submit">Submit Evaluation</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('evaluationForm').addEventListener('submit', function(event) {
+        let isValid = true;
+        let errorMessage = '';
+
+        
+        document.querySelectorAll('.form-group label').forEach(label => {
+            label.classList.remove('required-asterisk');
+        });
+
+        
+        const fields = [
+            { name: "motivation", label: "Motivation:" },
+            { name: "effectiveness", label: "Effectiveness:" },
+            { name: "efficiency", label: "Efficiency:" }
+        ];
+
+        fields.forEach(field => {
+            const selected = document.querySelector(`input[name="${field.name}"]:checked`);
+            if (!selected) {
+                isValid = false;
+                
+                const label = document.getElementById(`${field.name}Label`);
+                if (label) {
+                    label.innerHTML = `<strong>${field.label} *</strong>`;
+                    label.style.color = 'red';
+                }
+            }
+        });
+
+        if (!isValid) {
+            event.preventDefault(); 
+            document.querySelector(".error-message").innerHTML = `<p>${errorMessage || 'Please fill out all the required fields.'}</p>`;
+            document.querySelector(".error-message").style.display = 'block';
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="/css/Profiles/CompanyProfile.css">
+    <title>Create/Edit Company Profile</title>
+</head>
+<body>
+
+<header class="app-header">
+    <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+    <h1 class="app-title">TraineeshipHub</h1>
+</header>
+
+<div class="container">
+    <h3 th:if="${isViewMode}" class="profile-title">View Profile</h3>
+    <h3 th:if="${!isViewMode}" class="profile-title">Create/Edit Profile</h3>
+    <p id="formErrorMessage" class="form-error-message" style="display: none;">Please fill out all the required fields.</p>
+
+    <form th:action="@{/company/saveProfile}" th:object="${company}" method="post" class="profile-form">
+        
+        <div class="form-group">
+            <label for="fullName" class="form-label">Company Name</label>
+            <input type="text" th:field="*{fullName}" placeholder="Enter your company name" th:disabled="${isViewMode}" class="form-input" id="companyName"/>
+        </div> 
+        
+        <div class="form-group">
+            <label for="location" class="form-label">Company Location</label>
+            <input type="text" th:field="*{location}" placeholder="Enter your company's location" th:disabled="${isViewMode}" class="form-input" id="companyLocation"/>
+        </div>
+        
+        <div th:if="${!isViewMode}" class="submit-container">
+            <button type="submit" class="btn-submit">Save Profile</button>
+        </div>
+    </form>
+
+    <div class="button-container">
+        <a href="/" class="btn btn-primary">Home Page</a>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector(".profile-form");
+        const companyNameInput = form.querySelector('input[name="fullName"]');
+        const companyLocationInput = form.querySelector('input[name="location"]');
+                
+        const formErrorMessage = document.getElementById("formErrorMessage");
+
+        form.addEventListener("submit", function (e) {
+            let hasError = false;
+
+           
+            formErrorMessage.style.display = "none";
+            companyNameInput.classList.remove("input-error");
+            companyLocationInput.classList.remove("input-error");
+
+            
+            if (!companyNameInput.value.trim()) {
+                companyNameInput.classList.add("input-error");
+                hasError = true;
+            }
+
+            
+            if (!companyLocationInput.value.trim()) {
+                companyLocationInput.classList.add("input-error");
+                hasError = true;
+            }
+
+            
+            if (hasError) {
+                e.preventDefault();
+                formErrorMessage.style.display = "block";
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

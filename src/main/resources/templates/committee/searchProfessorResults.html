@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Professor Search Results</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/Committee/SearchProfessorResults.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+        <h1 class="app-title">TraineeshipHub</h1>
+    </header>
+
+
+    <div class="container">
+        <h2 class="page-title">Professors Matching Position: <span th:text="${position.title}">Position Title</span></h2>
+
+        <div th:if="${professors.empty}">
+            <p>No professors found!</p>
+            <hr>
+            <div class="button-container">
+                <a th:href="@{/}"class="btn-primary">Home Page</a>
+            </div>
+        </div>
+
+        <div th:unless="${professors.empty}">
+            <div th:each="professor : ${professors}" class="professor-card">
+                <hr>
+                <p><strong>Professor Name:</strong> <span th:text="${professor.fullName}">Username</span></p>
+                <p><strong>Interest:</strong> <ul>
+                        <li th:each="interest : ${professor.professorInterests}" 
+                            th:text="${interest.name}">Interest</li>
+                    </ul></p>
+
+                <form th:action="@{/committee/assignTraineeship}" method="get">
+                        <input type="hidden" name="studentId" th:value="${student.username}" />
+                        <input type="hidden" name="professorId" th:value="${professor.username}" />
+                        <input type="hidden" name="positionId" th:value="${position.positionId}" />
+                        <div style="text-align: right;">
+                            <button type="submit" class="btn-search">Select This Professor</button>
+                        </div>
+                </form>
+            </div>
+            <hr>
+
+            <div class="button-container">
+                <a th:href="@{/}"class="btn-primary">Home Page</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

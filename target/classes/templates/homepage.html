@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="/css/Homepage.css"> 
+</head>
+<body>
+<header class="app-header">
+    <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+    <h1 class="app-title">TraineeshipHub</h1>
+</header>
+
+<div class="container">
+    <h2 class="title">My Profile</h2>
+    <hr class="divider">
+
+    <div sec:authorize="hasRole('ROLE_ANONYMOUS')" class="auth-links">
+        <a th:href="@{/auth/login}" class="btn btn-primary">Login</a>
+        <a th:href="@{/auth/register}" class="btn btn-primary">Register</a>
+    </div>
+
+    <div sec:authorize="isAuthenticated()" class="profile-info">
+        <h4 class="user-info">Logged in as: <span sec:authentication="name"></span></h4>
+        <h4 class="user-info">Role: <span sec:authentication="authorities"></span></h4>
+
+        <hr class="divider">
+
+        <div sec:authorize="hasAuthority('STUDENT')" class="profile-actions">
+            <p th:if="${studentProfileExists}">
+                <a th:href="@{/student/editProfile}" class="btn btn-success">Edit Profile</a>
+            </p>
+            <p th:if="${studentProfileExists}">
+                <a th:href="@{/student/viewProfile}" class="btn btn-success">View Profile</a>
+            </p>
+            <p th:if="${!studentProfileExists}">
+                <a th:href="@{/student/createProfile}" class="btn btn-success">Create Profile</a>
+            </p>
+            <p th:if="${studentProfileExists}">
+                <a th:href="@{/position/available}" class="btn btn-success">Available Positions</a>
+            </p>
+            <p th:if="${studentProfileExists}">
+				<a th:href="@{/position/studentPosition}" class="btn btn-success">My Position</a>
+			</p>
+			<p th:if="${studentProfileExists}">
+				<a th:href="@{/student/createLogbook}" class="btn btn-success">Create Logbook</a>
+			</p>
+        </div>
+
+        <div sec:authorize="hasAuthority('COMPANY')" class="profile-actions">
+            <p th:if="${companyProfileExists}">
+                <a th:href="@{/company/editProfile}" class="btn btn-success">Edit Profile</a>
+            </p>
+            <p th:if="${companyProfileExists}">
+                <a th:href="@{/company/viewProfile}" class="btn btn-success">View Profile</a>
+            </p>
+            <p th:if="${companyProfileExists}">
+                <a th:href="@{/position/new}" class="btn btn-success">Announce New Position</a>
+            </p>
+            <p th:if="${hasCompanyPositions}">
+                <a th:href="@{/position/list}" class="btn btn-success">View My Positions</a>
+            </p>
+			<p th:if="${hasCompanyPositions}">
+				<a th:href="@{/position/listAssigned}" class="btn btn-success">View Assigned Positions</a>
+			</p>
+            <p th:if="${!companyProfileExists}">
+                <a th:href="@{/company/createProfile}" class="btn btn-success">Create Profile</a>
+            </p>
+        </div>
+
+        <div sec:authorize="hasAuthority('PROFESSOR')" class="profile-actions">
+            <p th:if="${professorProfileExists}">
+                <a th:href="@{/professor/editProfile}" class="btn btn-success">Edit Profile</a>
+            </p>
+            <p th:if="${professorProfileExists}">
+                <a th:href="@{/professor/viewProfile}" class="btn btn-success">View Profile</a>
+            </p>
+            <p th:if="${!professorProfileExists}">
+                <a th:href="@{/professor/createProfile}" class="btn btn-success">Create Profile</a>
+            </p>
+			<p th:if="${professorProfileExists}">
+				<a th:href="@{/professor/viewSupervisedPositions}" class="btn btn-success">View Supervised Positions</a>
+			</p>
+        </div>
+
+        <div sec:authorize="hasAuthority('COMMITTEE')" class="profile-actions">
+            <p th:if="${committeeProfileExists}">
+                <a th:href="@{/committee/editProfile}" class="btn btn-success">Edit Profile</a>
+            </p>
+            <p th:if="${committeeProfileExists}">
+                <a th:href="@{/committee/viewProfile}" class="btn btn-success">View Profile</a>
+            </p>
+            <p th:if="${committeeProfileExists}">
+                <a th:href="@{/committee/viewAvailable}" class="btn btn-success">Available Students</a>
+            </p>
+            <p th:if="${committeeProfileExists}">
+                <a th:href="@{/committee/viewInProgressTraineeships}" class="btn btn-success">Traineeships in progress</a>
+            </p>
+            <p th:if="${!committeeProfileExists}">
+                <a th:href="@{/committee/createProfile}" class="btn btn-success">Create Profile</a>
+            </p>
+        </div>
+
+        <div class="logout">
+            <a th:href="@{/auth/logout}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

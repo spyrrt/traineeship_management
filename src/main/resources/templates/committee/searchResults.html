@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Results</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/Committee/SearchResults.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+        <h1 class="app-title">TraineeshipHub</h1>
+    </header>
+
+    <h2 class="page-title">Search Results for Traineeships</h2>
+
+    <div class="container">
+        <h3 class="page-title">Found Positions</h3>
+
+        <div th:if="${results.empty}">
+            <p>No matching positions found!</p>
+        </div>
+
+        <div th:unless="${results.empty}">
+            <div th:each="position : ${results}" class="result-card">
+                <hr>
+                <p><strong>Company:</strong> <span th:text="${position.companyUsername}">Company</span></p>
+                <p><strong>Position Title:</strong> <span th:text="${position.title}">Position Title</span></p>
+                <p><strong>Description:</strong> <span th:text="${position.description}">Description</span></p>
+                <p><strong>Location:</strong> <span th:text="${position.location}">Location</span></p>
+                <p><strong>Date:</strong> 
+                    <span th:text="${#temporals.format(position.startDate, 'dd/MM/yyyy')}">Start</span>
+                    -
+                    <span th:text="${#temporals.format(position.endDate, 'dd/MM/yyyy')}">End</span>
+                </p>
+				
+				<form th:action="@{/committee/searchProfessors}" method="get">
+				    <input type="hidden" name="positionId" th:value="${position.positionId}" />
+				    <input type="hidden" name="studentId" th:value="${studentId}" />
+
+				    <label for="useInterests">
+				        <input type="checkbox" id="useInterests" name="useInterests" value="true" /> Use Interests
+				    </label>
+				    <br />
+
+				    <label for="approximateStrategy">
+				        <input type="checkbox" id="approximateStrategy" name="strategy" value="Approximate" checked /> Approximate
+				    </label>
+
+				    <label for="exactStrategy">
+				        <input type="checkbox" id="exactStrategy" name="strategy" value="Exact" /> Exact
+				    </label>
+
+				    <br />
+
+				    <div style="text-align: right;">
+				        <button type="submit" class="btn-search">Search Professors</button>
+				    </div>
+				</form>
+
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="button-container">
+            <a th:href="@{/}" class="btn-primary">Home Page</a>
+        </div>
+    </div>
+
+</body>
+</html>

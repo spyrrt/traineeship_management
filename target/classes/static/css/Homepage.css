@@ -1,0 +1,145 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f3e2;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 120px 20px 50px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    
+}
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    width: 100%;
+    background-color: #f0e7cc;
+    border-bottom: 2px solid #1F1103;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.app-logo {
+    width: 70px;  
+    height: 70px;
+    margin-right: 15px;
+}
+
+
+.app-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1F1103;
+}
+
+.container {
+    background-color: #fffbf0;
+    align-items: center;
+    padding: 40px;
+    width: 100%;
+    max-width: 800px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 50px;
+}
+
+.title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+.divider {
+    border: 1px solid #1F1103;
+    margin: 20px 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 250px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #003E80;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 19, 83, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #003E80;
+    box-shadow: 0 6px 10px rgba(0, 19, 83, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background-color: #003E80;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 36, 156, 0.336);
+}
+
+.btn-success:hover {
+    background-color: #002954;
+    box-shadow: 0 6px 10px rgba(0, 36, 156, 0.336);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background-color: #4c7aaa;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 36, 156, 0.336);
+}
+
+.btn-danger:hover {
+    background-color: #335172;
+    box-shadow: 0 6px 10px rgba(0, 36, 156, 0.336);
+    transform: translateY(-2px);
+}
+
+.auth-links {
+    margin-bottom: 20px;
+}
+
+.profile-info {
+    margin-top: 20px;
+}
+
+.user-info {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.profile-actions p {
+    margin: 5px 0;
+}
+
+.logout {
+    margin-top: 20px;
+}

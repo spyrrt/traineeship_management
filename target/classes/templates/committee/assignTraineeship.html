@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Traineeship</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/Committee/AssignTraineeship.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+        <h1 class="app-title">TraineeshipHub</h1>
+    </header>
+
+    <h2 class="page-title">Assign Traineeship Positions</h2>
+
+    <div class="container">
+        <h3 class="page-title">Available Positions</h3>       
+
+        <div th:if="${positions.empty}">
+            <p>No available positions to assign at the moment.</p>
+        </div>
+
+        <div th:unless="${positions.empty}">
+            <div th:each="position : ${positions}" class="position-card">
+                <hr>
+                <p><strong>Position Title:</strong> <span th:text="${position.title}">Position Title</span></p>
+                <p><strong>Company:</strong> <span th:text="${position.companyUsername}">Company</span></p>
+                <p><strong>Location:</strong> <span th:text="${position.location}">Location</span></p>
+				<form th:action="@{/committee/assignTrainee}" method="post" class="assign-form">
+				    <input type="hidden" name="positionId" th:value="${position.positionId}" />
+				    <input type="hidden" name="studentId" th:value="${student.username}" />
+				    <input type="hidden" name="professorId" th:value="${selectedProfessor.username}" />
+
+				    <div class="assign-controls">
+				        <p><strong>Student:</strong> <span th:text="${student.fullName}">Student Name</span></p>
+				        <p><strong>Professor:</strong> <span th:text="${selectedProfessor.fullName}">Professor Name</span></p>
+
+				        <button type="submit" class="btn-assign">Assign</button>
+				    </div>
+				</form>
+
+            </div>
+        </div>
+
+        <hr>
+    
+
+        <div class="button-container">
+            <a th:href="@{/}" class="btn-primary">Home Page</a>
+        </div>
+    </div>
+
+</body>
+</html>

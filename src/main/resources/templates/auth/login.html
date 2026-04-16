@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/Login.css">
+</head>
+
+<body>
+
+<header class="app-header">
+    <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+    <h1 class="app-title">TraineeshipHub</h1>
+</header>
+
+
+<div class="container">
+
+    <form th:action="@{/auth/login}" method="POST" th:object="${user}">
+        <h3>Login</h3>
+
+        <input type="text" th:field="*{username}" placeholder="Username" class="form-input"/>
+        <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="error-message">Username Error</div>
+
+        <input type="password" th:field="*{password}" placeholder="Password" class="form-input"/>
+        <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-message">Password Error</div>
+
+        <button type="submit" class="btn-submit">Login</button>
+
+        <a th:href="@{/auth/register}" class="btn-link">Register</a>
+
+        <div th:if="${param.error}" class="alert alert-danger">
+            <p>Username or Password is invalid.</p>
+        </div>
+
+        <span th:utext="${successMessage}"></span>
+
+    </form>
+
+</div>
+
+</body>
+</html>

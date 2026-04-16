@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Announce New Position</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/Position/NewPosition.css">
+</head>
+<body>
+
+	<header class="app-header">
+		<img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+		<h1 class="app-title">TraineeshipHub</h1>
+	</header>
+	
+	<div class="container">
+		<h2 class="page-title">Announce a New Position</h2>
+		<p id="formErrorMessage" class="form-error-message">Please fill out all the required fields.</p>
+		<p id="interestError" class="form-error-message" style="display: none;">Please select at least one interest.</p>
+		<p id="skillError" class="form-error-message" style="display: none;">Please select at least one skill.</p>
+	
+		<form th:action="@{/position/announce}" th:object="${position}" method="post" class="position-form" novalidate>
+	
+			<div class="form-group">
+				<label for="title" class="form-label">Position Title</label>
+				<input type="text" th:field="*{title}" placeholder="Enter position title" class="form-input"/>
+			</div>
+	
+			<div class="form-group">
+				<label class="form-label" for="description">Description</label>
+				<textarea id="description" 
+						 th:field="*{description}" 
+						 maxlength="300" 
+						 placeholder="Enter position description (max 300 characters)" 
+						 class="form-textarea"
+						 style="resize: none;"></textarea>
+				<p id="descCounter" class="char-counter">0 / 300 characters</p>
+			</div>
+	
+			<div class="form-group">
+				<label class="form-label">Location</label>
+				<input type="text" th:field="*{location}" placeholder="Enter position location" class="form-input"/>
+			</div>
+	
+			
+	<div class="form-group date-container">  
+    	<div class="date-pair">
+        	<div class="date-input-group">
+            	<label class="form-label">Start Date</label>
+            	<input type="date" th:field="*{startDate}" class="form-input" min="2025-01-01">
+        	</div>
+        	<div class="date-input-group">
+            	<label class="form-label">End Date</label>
+            	<input type="date" th:field="*{endDate}" class="form-input" min="2025-01-01">
+        	</div>
+    	</div>
+		<p id="dateError" class="form-error-message" style="display: none; margin-top: 10px;">
+			End date must be after start date.
+		</p>
+	</div>
+	
+			
+			<div class="form-group interests-group">
+				<label class="form-label">Select Interests:</label>
+				<div class="checkbox-columns">
+					<div class="checkbox-column">
+						<th:block th:each="interest, iter : ${allInterests}" th:if="${iter.index < 9}">
+							<div class="checkbox-item">
+								<input type="checkbox"
+									   th:value="${interest.id}"
+									   th:field="*{positionInterests}"
+									   th:checked="${selectedInterestIds != null && selectedInterestIds.contains(interest.id)}"
+									   class="form-checkbox"/>
+								<label th:text="${interest.name}" class="checkbox-label"></label>
+							</div>
+						</th:block>
+					</div>
+					<div class="checkbox-column">
+						<th:block th:each="interest, iter : ${allInterests}" th:if="${iter.index >= 9 && iter.index < 18}">
+							<div class="checkbox-item">
+								<input type="checkbox"
+									   th:value="${interest.id}"
+									   th:field="*{positionInterests}"
+									   th:checked="${selectedInterestIds != null && selectedInterestIds.contains(interest.id)}"
+									   class="form-checkbox"/>
+								<label th:text="${interest.name}" class="checkbox-label"></label>
+							</div>
+						</th:block>
+					</div>
+					<div class="checkbox-column">
+						<th:block th:each="interest, iter : ${allInterests}" th:if="${iter.index >= 18}">
+							<div class="checkbox-item">
+								<input type="checkbox"
+									   th:value="${interest.id}"
+									   th:field="*{positionInterests}"
+									   th:checked="${selectedInterestIds != null && selectedInterestIds.contains(interest.id)}"
+									   class="form-checkbox"/>
+								<label th:text="${interest.name}" class="checkbox-label"></label>
+							</div>
+						</th:block>
+					</div>
+				</div>
+			</div>
+	
+			
+			<div class="form-group skills-group">
+				<label class="form-label">Select Skills:</label>
+				<div class="checkbox-columns">
+					<div class="checkbox-column">
+						<th:block th:each="skill, iter : ${allSkills}" th:if="${iter.index < 18}">
+							<div class="checkbox-item">
+								<input type="checkbox"
+									   th:value="${skill.id}"
+									   th:field="*{positionSkills}"
+									   th:checked="${selectedSkillIds != null && selectedSkillIds.contains(skill.id)}"
+									   class="form-checkbox"/>
+								<label th:text="${skill.name}" class="checkbox-label"></label>
+							</div>
+						</th:block>
+					</div>
+					<div class="checkbox-column">
+						<th:block th:each="skill, iter : ${allSkills}" th:if="${iter.index >= 18 && iter.index < 36}">
+							<div class="checkbox-item">
+								<input type="checkbox"
+									   th:value="${skill.id}"
+									   th:field="*{positionSkills}"
+									   th:checked="${selectedSkillIds != null && selectedSkillIds.contains(skill.id)}"
+									   class="form-checkbox"/>
+								<label th:text="${skill.name}" class="checkbox-label"></label>
+							</div>
+						</th:block>
+					</div>
+					<div class="checkbox-column">
+						<th:block th:each="skill, iter : ${allSkills}" th:if="${iter.index >= 36}">
+							<div class="checkbox-item">
+								<input type="checkbox"
+									   th:value="${skill.id}"
+									   th:field="*{positionSkills}"
+									   th:checked="${selectedSkillIds != null && selectedSkillIds.contains(skill.id)}"
+									   class="form-checkbox"/>
+								<label th:text="${skill.name}" class="checkbox-label"></label>
+							</div>
+						</th:block>
+					</div>
+				</div>
+			</div>
+	
+			<div class="form-group">
+				<button type="submit" class="btn-submit">Announce Position</button>
+			</div>
+		</form>
+	
+		<div class="button-container">
+			<a href="/" class="btn btn-primary">Home Page</a>
+		</div>
+	</div>
+	
+	<script>
+		document.addEventListener("DOMContentLoaded", function() {
+			const form = document.querySelector(".position-form");
+			const titleInput = form.querySelector('input[name="title"]');
+			const descriptionInput = form.querySelector('textarea[name="description"]');
+			const locationInput = form.querySelector('input[name="location"]');
+			const startDateInput = form.querySelector('input[name="startDate"]');
+			const endDateInput = form.querySelector('input[name="endDate"]');
+			const interestsCheckboxes = form.querySelectorAll('input[name="positionInterests"]');
+			const skillsCheckboxes = form.querySelectorAll('input[name="positionSkills"]');
+		
+			const formError = document.getElementById("formErrorMessage");
+			const interestError = document.getElementById("interestError");
+			const skillError = document.getElementById("skillError");
+			const dateError = document.getElementById("dateError");
+		
+			const descriptionCounter = document.getElementById("descCounter");
+			const maxDescLength = 300;
+		
+			
+			const updateCharCounter = () => {
+				const currentLength = descriptionInput.value.length;
+				descriptionCounter.textContent = `${currentLength} / ${maxDescLength} characters`;
+				descriptionCounter.style.color = currentLength >= 250 ? "#ff4444" : "#999";
+			};
+			descriptionInput.addEventListener("input", updateCharCounter);
+			updateCharCounter();
+		
+			
+			const validateField = (input) => {
+				const isValid = input.value.trim() !== "";
+				input.classList.toggle("input-error", !isValid);
+				return isValid;
+			};
+		
+			const validateCheckboxGroup = (checkboxes, errorElement) => {
+				const isChecked = Array.from(checkboxes).some(cb => cb.checked);
+				errorElement.style.display = isChecked ? "none" : "block";
+				return isChecked;
+			};
+		
+			const validateDates = () => {
+				if (!startDateInput.value || !endDateInput.value) return true;
+				
+				const startDate = new Date(startDateInput.value);
+				const endDate = new Date(endDateInput.value);
+				const today = new Date();
+				today.setHours(0, 0, 0, 0); 
+				
+				if (endDate < startDate) {
+					dateError.textContent = "End date must be after start date.";
+					dateError.style.display = "block";
+					endDateInput.classList.add("input-error");
+					return false;
+				}
+				
+				if (endDate < today) {
+					dateError.textContent = "End date cannot be in the past.";
+					dateError.style.display = "block";
+					endDateInput.classList.add("input-error");
+					return false;
+				}
+				
+				dateError.style.display = "none";
+				return true;
+			};
+		
+			
+			form.addEventListener("submit", function(e) {
+				e.preventDefault();
+				
+				
+				formError.style.display = "none";
+				interestError.style.display = "none";
+				skillError.style.display = "none";
+				dateError.style.display = "none";
+				document.querySelectorAll(".form-input, .form-textarea").forEach(input => {
+					input.classList.remove("input-error");
+				});
+		
+				
+				const isTitleValid = validateField(titleInput);
+				const isDescValid = validateField(descriptionInput) && descriptionInput.value.length <= maxDescLength;
+				const isLocationValid = validateField(locationInput);
+				const isStartDateValid = validateField(startDateInput);
+				const isEndDateValid = validateField(endDateInput);
+				const isDateRangeValid = validateDates();
+				const isInterestValid = validateCheckboxGroup(interestsCheckboxes, interestError);
+				const isSkillValid = validateCheckboxGroup(skillsCheckboxes, skillError);
+		
+				
+				const formFieldsValid = isTitleValid && isDescValid && isLocationValid && 
+									  isStartDateValid && isEndDateValid && isDateRangeValid;
+				const checkboxesValid = isInterestValid && isSkillValid;
+		
+				
+				if (!formFieldsValid && !checkboxesValid) {
+					formError.style.display = "block";
+					if (!isInterestValid) interestError.style.display = "block";
+					if (!isSkillValid) skillError.style.display = "block";
+					if (!isDateRangeValid) dateError.style.display = "block";
+				}
+				
+				else if (!formFieldsValid) {
+					formError.style.display = "block";
+					if (!isDateRangeValid) dateError.style.display = "block";
+				}
+				
+				else if (!checkboxesValid) {
+					if (!isInterestValid) interestError.style.display = "block";
+					if (!isSkillValid) skillError.style.display = "block";
+				}
+				
+				else {
+					form.submit();
+					return;
+				}
+		
+				window.scrollTo({ top: 0, behavior: 'smooth' });
+			});
+		
+			
+			[startDateInput, endDateInput].forEach(input => {
+				input.addEventListener("change", validateDates);
+			});
+		});
+	</script>
+	
+	</body>
+	</html>

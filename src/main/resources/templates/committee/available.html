@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Students</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/Committee/AvailableStudents.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+        <h1 class="app-title">TraineeshipHub</h1>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">Students Looking for Traineeships</h2>
+
+        <div th:if="${students.empty}">
+            <p>No students are currently looking for traineeships.</p>
+        </div>
+
+        <div th:unless="${students.empty}">
+            <div th:each="student : ${students}" class="student-card">
+                <hr>
+                <p><strong>Username:</strong> <span th:text="${student.username}">Username</span></p>
+                <p><strong>Full Name:</strong> <span th:text="${student.fullName}">Full Name</span></p>
+                <p><strong>University ID (AM):</strong> <span th:text="${student.am}">University ID (AM)</span></p>
+                <p><strong>Average Grade:</strong> <span th:text="${student.avgGrade}">Average Grade</span></p>
+                <p><strong>Location:</strong> <span th:text="${student.location}">Location</span></p>
+
+                <form th:action="@{/committee/searchPositions}" method="get">
+                    <input type="hidden" name="username" th:value="${student.username}" />
+
+                    <div class="search-controls">
+                        <label for="strategy" class="bold-label">Search Strategy:</label>
+                        <select name="strategy" id="strategy" class="strategy-select">
+                            <option value="Approximate" selected>Approximate</option>
+                            <option value="Exact">Exact</option>
+                        </select>
+
+                        <div class="filter-options">
+                            <label>
+                                <input type="checkbox" name="useLocation" value="true"
+                                    th:checked="${student.location != null and !#strings.isEmpty(student.location)}"> Use Location
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="useInterests" value="true" checked> Use Interests
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-search">Search Traineeship Positions</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="button-container">
+            <a th:href="@{/}" class="btn-primary">Home Page</a>
+        </div>
+    </div>
+
+</body>
+</html>

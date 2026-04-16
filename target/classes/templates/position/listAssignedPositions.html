@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assigned Positions</title>
+    <link rel="stylesheet" href="/css/Position/ListAssignedPositions.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+        <h1 class="app-title">TraineeshipHub</h1>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">Assigned Positions</h2>
+
+        <div th:if="${assignedPositions.empty}">
+            <p>No assigned positions found!</p>
+        </div>
+
+        <div th:unless="${assignedPositions.empty}">
+            <div th:each="position : ${assignedPositions}" class="position-card">
+                <hr>
+                <p><strong>Title:</strong> <span th:text="${position.title}">Title</span></p>
+                <p><strong>Description:</strong> <span th:text="${position.description}">Description</span></p>
+                <p><strong>Location:</strong> <span th:text="${position.location}">Location</span></p>
+                <p><strong>Date:</strong>
+                    <span th:text="${#temporals.format(position.startDate, 'dd/MM/yyyy')}">Start</span>
+                    -
+                    <span th:text="${#temporals.format(position.endDate, 'dd/MM/yyyy')}">End</span>
+                </p>
+
+                <p><strong>Trainee:</strong> <span th:text="${position.traineeUsername}">Trainee Username</span></p>
+                <p><strong>Supervisor:</strong> <span th:text="${position.supervisorUsername}">Supervisor Username</span></p>
+
+                <div style="text-align: left;">
+                    <a th:href="@{'/company/evaluateStudent'(positionId=${position.positionId} ,  companyUsername=${#authentication.principal.username})}" class="btn-evaluate">
+                        Evaluate Student
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <hr>
+
+        <a href="/" class="btn btn-primary">Home Page</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Positions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/Position/ListPositions.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+        <h1 class="app-title">TraineeshipHub</h1>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">Your Announced Positions</h2>
+
+        <div th:if="${positions.empty}">
+            <p>You haven't announced any positions yet.</p>
+        </div>
+
+        <div th:unless="${positions.empty}">
+            <div th:each="position : ${positions}" class="position-card">
+                <hr>
+                <p><strong>Title:</strong> <span th:text="${position.title}">Title</span></p>
+                <p><strong>Description:</strong> <span th:text="${position.description}">Description</span></p>
+                <p><strong>Location:</strong> <span th:text="${position.location}">Location</span></p>
+                <p><strong>Date:</strong> 
+                    <span th:text="${#temporals.format(position.startDate, 'dd/MM/yyyy')}">Start</span>
+                    -
+                    <span th:text="${#temporals.format(position.endDate, 'dd/MM/yyyy')}">End</span>
+                </p>
+                <p th:if="${position.traineeUsername != null and position.traineeUsername != ''}" class="assigned-label">This position has been assigned.</p>
+                <div style="text-align: right;">
+                    <form th:action="@{/position/remove/} + ${position.positionId}" method="post" onsubmit="event.preventDefault(); openConfirmModal(this);">
+                        <button type="submit" class="btn-remove">Remove Position</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="button-container">
+            <a th:href="@{/position/new}" class="btn-submit">Announce New Position</a>
+            <a th:href="@{/}" class="btn-primary">Home Page</a>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+          <p>Are you sure you want to remove this position?</p>
+          <div class="modal-buttons">
+            <button id="confirmYes" class="btn-remove">Yes</button>
+            <button id="confirmNo" class="btn-cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+      
+      <script>
+        let currentForm = null;
+      
+        function openConfirmModal(form) {
+          currentForm = form;
+          document.getElementById("confirmModal").style.display = "block";
+        }
+      
+        document.getElementById("confirmYes").onclick = function () {
+          if (currentForm) currentForm.submit();
+        }
+      
+        document.getElementById("confirmNo").onclick = function () {
+          document.getElementById("confirmModal").style.display = "none";
+        }
+      
+        window.onclick = function(event) {
+          if (event.target === document.getElementById("confirmModal")) {
+            document.getElementById("confirmModal").style.display = "none";
+          }
+        }
+      </script>
+
+</body>
+</html>

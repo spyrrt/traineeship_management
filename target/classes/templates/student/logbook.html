@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logbook</title>
+    <link rel="stylesheet" href="/css/Student/Logbook.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+        <h1 class="app-title">TraineeshipHub</h1>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">Your Traineeship Logbook</h2>
+        <hr>
+        <hr>
+
+        
+        <div th:if="${positions != null and not positions.isEmpty()}">
+            
+            <div class="logbook-form-container">
+                <h3 class="page-title">Add New Logbook Entry</h3>
+				<div th:if="${errorMessage}" class="form-error-message" style="margin-bottom: 10px;">
+				    <p th:text="${errorMessage}"></p>
+				</div>
+
+                <div id="globalError" class="form-error-message" style="display:none; margin-bottom: 10px;">
+                    Please fill out the required fields.
+                </div>
+
+                
+				<form th:action="@{/student/submitLogbook}" method="post" class="position-form" novalidate>
+				    <input type="hidden" name="positionId" th:value="${selectedPositionId}" />
+
+				    <!-- Description -->
+				    <div class="form-group" style="display: flex; flex-direction: column;">
+				        <label for="description" class="form-label" style="margin-bottom: 10px;"><strong>Description</strong></label>
+				        <textarea id="description" 
+				                  name="description" 
+				                  class="form-textarea"
+				                  maxlength="500"
+				                  placeholder="Describe your daily activities (max 500 characters)"
+				                  required></textarea>
+				        <p id="descCounter" class="char-counter">0 / 500 characters</p>
+				    </div>
+
+				    <!-- Entry Date -->
+				    <div class="form-group date-container" style="display: flex; justify-content: flex-start; margin-top: 20px;">
+				        <div class="date-input-group" style="margin-right: 20px;">
+				            <label for="entryDate" class="date-container" style="text-align: left"><strong>Entry Date</strong></label>
+				            <input type="date" 
+				                   id="entryDate" 
+				                   name="entryDate" 
+				                   class="form-input"
+				                   min="2025-01-01"
+				                   required />
+				            <p id="dateError" class="form-error-message" style="display:none; margin-top:5px; font-size: 0.9rem;">
+				                The entry date cannot be in the future.
+				            </p>
+				        </div>
+				    </div>
+
+				    
+				    <div th:if="${errorMessage}" class="form-error-message" style="margin-top: 10px; color: red;">
+				        <p th:text="${errorMessage}"></p>
+				    </div>
+
+				    
+				    <div class="form-group" style="margin-top: 20px;">
+				        <button type="submit" class="btn-submit">Submit Entry</button>
+				    </div>
+				</form>
+            </div>
+
+            <hr>
+            <hr>
+
+            
+            <div class="logbook-entries-container">
+                <h3 class="page-title">Logbook Entries</h3>
+
+                <table class="logbook-table excel-style-table">
+    <thead>
+        <tr>
+            <th>Entry Date</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="entry, iterStat : ${logbook.entryDescriptions}">
+            <td th:text="${#temporals.format(logbook.entryDates[iterStat.index], 'dd MMM yyyy')}"></td>
+            <td th:text="${entry}"></td>
+        </tr>
+    </tbody>
+</table>
+            </div>
+
+                <div th:if="${hasEntryDescriptions == null or not hasEntryDescriptions}">
+                    <p class="no-entries-message">No entries have been added yet.</p>
+                </div>
+            </div>
+            
+            <div th:unless="${positions != null and not positions.isEmpty()}">
+                <p class="no-positions-message">You are not currently assigned to any traineeship position.</p>
+            </div>
+            <hr>
+            <div class="button-container">
+                <a href="/" class="btn btn-primary">Home Page</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const descriptionInput = document.getElementById("description");
+        const descriptionCounter = document.getElementById("descCounter");
+        const entryDateInput = document.getElementById("entryDate");
+        const dateError = document.getElementById("dateError");
+        const form = document.querySelector(".position-form");
+        const globalError = document.getElementById("globalError");
+
+        const maxDescLength = 500;
+
+        const updateCharCounter = () => {
+            const currentLength = descriptionInput.value.length;
+            descriptionCounter.textContent = `${currentLength} / ${maxDescLength} characters`;
+            descriptionCounter.style.color = currentLength >= 450 ? "#ff4444" : "#999";
+        };
+
+        if (descriptionInput && descriptionCounter) {
+            descriptionInput.addEventListener("input", updateCharCounter);
+            updateCharCounter();
+        }
+
+        form.addEventListener("submit", function (e) {
+            let hasError = false;
+            globalError.style.display = "none";
+
+            
+            descriptionInput.classList.remove("input-error");
+            entryDateInput.classList.remove("input-error");
+            dateError.style.display = "none";
+
+            
+            if (descriptionInput.value.trim() === "") {
+                descriptionInput.classList.add("input-error");
+                hasError = true;
+            }
+
+            
+            const selectedDate = new Date(entryDateInput.value);
+            const today = new Date();
+            selectedDate.setHours(0, 0, 0, 0);
+            today.setHours(0, 0, 0, 0);
+
+            if (!entryDateInput.value || selectedDate > today) {
+                entryDateInput.classList.add("input-error");
+                dateError.style.display = entryDateInput.value ? "block" : "none";
+                hasError = true;
+            }
+
+            if (hasError) {
+                e.preventDefault(); 
+                globalError.style.display = "block";
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Available Positions</title>
+</head>
+<body>
+    <h1>All Available Positions</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Position ID</th>
+                <th>Position Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="position : ${positions}">
+                <td th:text="${position.positionId}"></td>
+                <td th:text="${position.title}"></td>
+                <td th:text="${position.description}"></td>
+                <td>
+                    <form th:action="@{/committee/searchProfessors}" method="get">
+                        <input type="hidden" th:value="${position.positionId}" name="positionId" />
+						<select name="strategy" id="strategy">
+							<option value="Approximate">Approximate</option>
+						    <option value="Exact">Exact</option>
+						</select>
+                        <input type="submit" value="Search Professors" />
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Evaluation</title>
+    <link rel="stylesheet" href="/css/Committee/ViewEvaluation.css"> 
+</head>
+<body>
+
+    <header class="app-header">
+        <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+        <h1 class="app-title">TraineeshipHub</h1>
+    </header>
+
+    <h2 class="page-title">Final Evaluation</h2>
+
+    <div class="container">
+
+        <h3 class="page-title">Evaluation Details</h3>
+        <hr>
+
+        
+        <div th:if="${!isComplete}" style="margin-top: 1rem;">
+            <p>Evaluations are not yet complete. You can't finalize the mark.</p>
+            <hr>
+            <a th:href="@{/committee/viewInProgressTraineeships}" class="btn-primary">Cancel</a>
+        </div>
+
+        
+        <div th:if="${isFinalMarkSet}" style="margin-top: 1rem;">
+            <p>Final mark has already been set. You cannot modify it again.</p>
+            <hr>
+            <a th:href="@{/committee/viewInProgressTraineeships}" class="btn-primary">Cancel</a>
+        </div>
+
+        
+        <div th:if="${isComplete and !isFinalMarkSet}">
+            <form th:action="@{/committee/setFinalMark}" method="post" novalidate id="finalMarkForm">
+                <input type="hidden" name="positionId" th:value="${positionId}" />
+
+                <h4>Company's Evaluation of Student:</h4>
+                <ul>
+                    <li th:each="entry : ${evaluation.companyStudentEvaluation}">
+                        <strong th:text="${entry.key}">Criterion</strong>: 
+                        <span th:text="${entry.value}">Score</span>
+                    </li>
+                </ul>
+
+                <h4>Professor's Evaluation of Student:</h4>
+                <ul>
+                    <li th:each="entry : ${evaluation.professorStudentEvaluation}">
+                        <strong th:text="${entry.key}">Criterion</strong>: 
+                        <span th:text="${entry.value}">Score</span>
+                    </li>
+                </ul>
+
+                <h4>Professor's Evaluation of Company:</h4>
+                <ul>
+                    <li th:each="entry : ${evaluation.professorCompanyEvaluation}">
+                        <strong th:text="${entry.key}">Criterion</strong>: 
+                        <span th:text="${entry.value}">Score</span>
+                    </li>
+                </ul>
+
+                <hr>
+
+                <div class="form-group">
+                    <label><strong>Final Mark:</strong> 
+                        <span id="finalMarkError" style="color: red; display: none;">*</span>
+                        <span id="finalMarkMessage" style="color: red; display: none;">Please select Pass or Fail.</span>
+                    </label>
+                    <div class="rating-group" style="display: flex; gap: 20px; align-items: center; margin-top: 8px;">
+                        <label class="rating-item" style="display: flex; align-items: center; gap: 5px;">
+                            <span class="rating-name">Pass</span>
+                            <input type="radio" name="passed" value="true" required>
+                        </label>
+                        <label class="rating-item" style="display: flex; align-items: center; gap: 5px;">
+                            <span class="rating-name">Fail</span>
+                            <input type="radio" name="passed" value="false">
+                        </label>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="button-container">
+                    <a th:href="@{/committee/viewInProgressTraineeships}" class="btn-primary">Cancel</a>
+                    <button type="submit" class="btn-submit">Set Final Mark</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script defer>
+        const form = document.getElementById("finalMarkForm");
+        if (form) {
+            form.addEventListener("submit", function(event) {
+                const radios = document.querySelectorAll('input[name="passed"]');
+                let isChecked = Array.from(radios).some(r => r.checked);
+
+                const errorSpan = document.getElementById("finalMarkError");
+                const errorMessage = document.getElementById("finalMarkMessage");
+
+                if (!isChecked) {
+                    event.preventDefault();
+                    errorSpan.style.display = "inline";
+                    errorMessage.style.display = "inline";
+                } else {
+                    errorSpan.style.display = "none";
+                    errorMessage.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

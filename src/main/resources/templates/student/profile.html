@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="/css/Profiles/StudentProfile.css">
+    <title>Create/Edit Student Profile</title>
+</head>
+<body>
+
+<header class="app-header">
+    <img th:src="@{/images/logo.png}" alt="App Logo" class="app-logo">
+    <h1 class="app-title">TraineeshipHub</h1>
+</header>
+
+<div class="container">
+    <h3 th:if="${isViewMode}" class="profile-title">View Profile</h3>
+    <h3 th:if="${!isViewMode}" class="profile-title">Create/Edit Profile</h3>
+    <p id="formErrorMessage" class="form-error-message">Please fill out all the required fields.</p>
+    <p id="interestError" class="form-error-message" style="display: none;">Please select at least one interest.</p>
+    <p id="skillError" class="form-error-message" style="display: none;">Please select at least one skill.</p>
+	<p th:if="${errorMessage}" class="uid-error-message" th:text="${errorMessage}"></p>
+
+    <form id="studentProfileForm" th:action="@{/student/saveProfile}" th:object="${student}" method="post" class="profile-form" novalidate>
+
+        <div class="form-group">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" th:field="*{fullName}" placeholder="Enter your full name" th:disabled="${isViewMode}" class="form-input" th:attr="required=${!isViewMode}" />
+        </div>
+
+        <div class="form-group">
+            <label for="am" class="form-label">University ID (AM)</label>
+            <input type="number"
+                   name="am"
+                   th:value="${student.am == 0} ? '' : ${student.am}"
+                   placeholder="Enter your university ID number"
+                   th:disabled="${isViewMode}"
+                   class="form-input"
+                   th:attr="required=${!isViewMode}" />
+        </div>
+
+        <div class="form-group">
+            <label for="avgGrade" class="form-label">Average Grade</label>
+            <input type="number" step="0.01"
+                   name="avgGrade"
+                   th:value="${student.avgGrade == 0.0} ? '' : ${student.avgGrade}"
+                   placeholder="Enter your average grade"
+                   th:disabled="${isViewMode}"
+                   class="form-input"
+                   th:attr="required=${!isViewMode}" />
+        </div>
+
+        <div class="form-group">
+            <label for="location" class="form-label">Preferred Location for Traineeship</label>
+            <input type="text" th:field="*{location}" placeholder="Enter your preferred traineeship location" th:disabled="${isViewMode}" class="form-input" th:attr="required=${!isViewMode}" />
+        </div>
+
+        <div class="form-group">
+            <label for="lookingForTraining" class="form-label">Looking for Training</label>
+            <div class="checkbox-with-label">
+				<input type="checkbox" 
+				       th:field="*{lookingForTraining}" 
+				       th:disabled="${isViewMode or isAssignedToPosition}" 
+				       class="form-checkbox looking-for-training-checkbox" 
+				       id="lookingForTraining">
+                <label for="lookingForTraining" class="checkbox-text-label">Yes, I would like to find a traineeship position.</label>
+            </div>
+        </div>
+
+        <div th:if="${isViewMode}" class="form-group">
+            <label for="interests" class="form-label">Selected Interests:</label>
+            <ul class="selected-list">
+                <th:block th:each="interest : ${student.studentInterests}">
+                    <li th:text="${interest.name}" class="selected-item"></li>
+                </th:block>
+            </ul>
+        </div>
+
+        <div th:if="${isViewMode}" class="form-group">
+            <label for="skills" class="form-label">Selected Skills:</label>
+            <ul class="selected-list">
+                <th:block th:each="skill : ${student.studentSkills}">
+                    <li th:text="${skill.name}" class="selected-item"></li>
+                </th:block>
+            </ul>
+        </div>
+
+        <div th:if="${!isViewMode}" class="form-group interests-group">
+            <label for="interests" class="form-label">Select Interests:</label>
+            <div class="checkbox-columns">
+                <div class="checkbox-column">
+                    <th:block th:each="interest,iter : ${allInterests}" 
+                              th:if="${iter.index < 9}">
+                        <div class="checkbox-item">
+                            <input type="checkbox" 
+                                   th:value="${interest.id}" 
+                                   th:field="*{studentInterests}" 
+                                   th:checked="${selectedInterestIds != null && selectedInterestIds.contains(interest.id)}" 
+                                   class="form-checkbox"/>
+                            <label th:text="${interest.name}" class="checkbox-label"></label>
+                        </div>
+                    </th:block>
+                </div>
+                <div class="checkbox-column">
+                    <th:block th:each="interest,iter : ${allInterests}" 
+                              th:if="${iter.index >= 9 and iter.index < 18}">
+                        <div class="checkbox-item">
+                            <input type="checkbox" 
+                                   th:value="${interest.id}" 
+                                   th:field="*{studentInterests}" 
+                                   th:checked="${selectedInterestIds != null && selectedInterestIds.contains(interest.id)}" 
+                                   class="form-checkbox"/>
+                            <label th:text="${interest.name}" class="checkbox-label"></label>
+                        </div>
+                    </th:block>
+                </div>
+                <div class="checkbox-column">
+                    <th:block th:each="interest,iter : ${allInterests}" 
+                              th:if="${iter.index >= 18}">
+                        <div class="checkbox-item">
+                            <input type="checkbox" 
+                                   th:value="${interest.id}" 
+                                   th:field="*{studentInterests}" 
+                                   th:checked="${selectedInterestIds != null && selectedInterestIds.contains(interest.id)}" 
+                                   class="form-checkbox"/>
+                            <label th:text="${interest.name}" class="checkbox-label"></label>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${!isViewMode}" class="form-group skills-group">
+            <label for="skills" class="form-label">Select Skills:</label>
+            <div class="checkbox-columns">
+                <div class="checkbox-column">
+                    <th:block th:each="skill,iter : ${allSkills}" 
+                              th:if="${iter.index < 18}">
+                        <div class="checkbox-item">
+                            <input type="checkbox" 
+                                   th:value="${skill.id}" 
+                                   th:field="*{studentSkills}" 
+                                   th:checked="${selectedSkillIds != null && selectedSkillIds.contains(skill.id)}" 
+                                   class="form-checkbox"/>
+                            <label th:text="${skill.name}" class="checkbox-label"></label>
+                        </div>
+                    </th:block>
+                </div>
+                <div class="checkbox-column">
+                    <th:block th:each="skill,iter : ${allSkills}" 
+                              th:if="${iter.index >= 18 and iter.index < 36}">
+                        <div class="checkbox-item">
+                            <input type="checkbox" 
+                                   th:value="${skill.id}" 
+                                   th:field="*{studentSkills}" 
+                                   th:checked="${selectedSkillIds != null && selectedSkillIds.contains(skill.id)}" 
+                                   class="form-checkbox"/>
+                            <label th:text="${skill.name}" class="checkbox-label"></label>
+                        </div>
+                    </th:block>
+                </div>
+                <div class="checkbox-column">
+                    <th:block th:each="skill,iter : ${allSkills}" 
+                              th:if="${iter.index >= 36}">
+                        <div class="checkbox-item">
+                            <input type="checkbox" 
+                                   th:value="${skill.id}" 
+                                   th:field="*{studentSkills}" 
+                                   th:checked="${selectedSkillIds != null && selectedSkillIds.contains(skill.id)}" 
+                                   class="form-checkbox"/>
+                            <label th:text="${skill.name}" class="checkbox-label"></label>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${!isViewMode}" class="form-group">
+            <button type="submit" class="btn-submit">Save Profile</button>
+        </div>
+    </form>
+
+    <div class="button-container">
+        <a href="/" class="btn btn-primary">Home Page</a>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector(".profile-form");
+        const fullNameInput = form.querySelector('input[name="fullName"]');
+        const amInput = form.querySelector('input[name="am"]');
+        const gradeInput = form.querySelector('input[name="avgGrade"]');
+        const locationInput = form.querySelector('input[name="location"]');
+        const interestsCheckboxes = form.querySelectorAll('input[name="studentInterests"]');
+        const skillsCheckboxes = form.querySelectorAll('input[name="studentSkills"]');
+    
+        const nameError = document.getElementById("formErrorMessage");
+        const interestError = document.getElementById("interestError");
+        const skillError = document.getElementById("skillError");
+    
+        form.addEventListener("submit", function (e) {
+            let hasError = false;
+    
+            // Reset errors
+            nameError.style.display = "none";
+            interestError.style.display = "none";
+            skillError.style.display = "none";
+            fullNameInput.classList.remove("input-error");
+            amInput.classList.remove("input-error");
+            gradeInput.classList.remove("input-error");
+            locationInput.classList.remove("input-error");
+    
+            
+            if (!fullNameInput.value.trim()) {
+                fullNameInput.classList.add("input-error");
+                nameError.style.display = "block";
+                hasError = true;
+            }
+    
+            
+            const am = parseInt(amInput.value, 10);
+            if (isNaN(am) || am <= 0) {
+                amInput.classList.add("input-error");
+                nameError.style.display = "block";
+                hasError = true;
+            }
+    
+            
+            const grade = parseFloat(gradeInput.value);
+            if (isNaN(grade) || grade < 5 || grade > 10) {
+                gradeInput.classList.add("input-error");
+                nameError.style.display = "block";
+                hasError = true;
+            }
+    
+            
+            if (!locationInput.value.trim()) {
+                locationInput.classList.add("input-error");
+                nameError.style.display = "block";
+                hasError = true;
+            }
+    
+            
+            const anyInterestChecked = Array.from(interestsCheckboxes).some(cb => cb.checked);
+            if (!anyInterestChecked) {
+                interestError.style.display = "block";
+                hasError = true;
+            }
+    
+            
+            const anySkillChecked = Array.from(skillsCheckboxes).some(cb => cb.checked);
+            if (!anySkillChecked) {
+                skillError.style.display = "block";
+                hasError = true;
+            }
+    
+            
+            if (hasError) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });    
+</script>
+
+</body>
+</html>
