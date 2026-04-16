@@ -7,7 +7,7 @@ A web application for managing student traineeships at university level.
 - **Committee** can assign students to positions 
 - **Professors** can oversee the process
 - **Administrator** manages users and overall administration
-- 
+
 ## Tech Stack
 | Layer | Technology |
 |-------|-----------|
